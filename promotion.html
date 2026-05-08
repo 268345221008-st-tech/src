@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>โปรโมชั่น – Topper Shop</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    :root { --cream:#fdf6ec;--warm:#e8c98a;--gold:#c9973a;--brown:#7a4f2e;--dark:#2c1a0e;--green:#4a7c59;--red:#c0392b; }
+    body { font-family:'Sarabun',sans-serif; background:var(--cream); }
+    .navbar { background:linear-gradient(135deg,var(--dark),var(--brown)); position:sticky;top:0;z-index:50;box-shadow:0 4px 20px rgba(44,26,14,0.3); }
+    .nav-link { color:#f5e6cc;font-weight:600;letter-spacing:0.05em;padding:0.4rem 1rem;border-radius:6px;transition:all 0.25s;font-size:0.95rem; }
+    .nav-link:hover,.nav-link.active { background:var(--warm);color:var(--dark); }
+    .nav-logo { font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--warm); }
+    #mobile-menu { display:none; }
+    #mobile-menu.open { display:flex; }
+
+    /* Hero promo */
+    .promo-hero {
+      background: linear-gradient(135deg, #c0392b 0%, #8e1a10 100%);
+      position: relative; overflow: hidden; padding: 4rem 1.5rem; text-align: center;
+    }
+    .promo-hero::before {
+      content:'';position:absolute;inset:0;
+      background: radial-gradient(circle at 70% 50%, rgba(255,255,255,0.08) 0%, transparent 70%);
+    }
+    .fire-text { font-size:4rem;animation:bounce 1s infinite alternate; }
+    @keyframes bounce { from{transform:translateY(0)} to{transform:translateY(-12px)} }
+    .promo-hero-title { font-family:'Playfair Display',serif;color:white;font-size:3rem;font-weight:900;line-height:1.15;margin:1rem 0 0.5rem; }
+    .promo-hero-sub { color:#ffcdd0;font-size:1.1rem;margin-bottom:2rem; }
+    .countdown { display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin:1.5rem 0; }
+    .countdown-box { background:rgba(0,0,0,0.35);border-radius:12px;padding:0.8rem 1.2rem;min-width:70px;text-align:center; }
+    .countdown-num { font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--warm);line-height:1; }
+    .countdown-label { font-size:0.7rem;color:#ffaab0;letter-spacing:0.1em;text-transform:uppercase;margin-top:0.3rem; }
+
+    /* Promo cards */
+    .promo-card {
+      background:white;border-radius:18px;overflow:hidden;
+      box-shadow:0 6px 25px rgba(44,26,14,0.1);border:1px solid #eedfc5;
+      transition:transform 0.25s,box-shadow 0.25s;
+    }
+    .promo-card:hover { transform:translateY(-6px);box-shadow:0 16px 40px rgba(44,26,14,0.18); }
+    .promo-card-header { padding:1.5rem;text-align:center; }
+    .promo-icon { font-size:3.5rem;margin-bottom:0.8rem; }
+    .promo-title { font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--dark); }
+    .promo-body { padding:0 1.5rem 1.5rem; }
+    .promo-desc { color:#7a6a58;font-size:0.92rem;line-height:1.65;margin-bottom:1rem; }
+    .promo-tag {
+      display:inline-block;padding:0.3rem 0.9rem;border-radius:99px;
+      font-size:0.8rem;font-weight:700;margin-bottom:1rem;
+    }
+    .tag-red { background:#fde8e8;color:var(--red); }
+    .tag-gold { background:#fef4e0;color:var(--gold); }
+    .tag-green { background:#e4f2ea;color:var(--green); }
+    .promo-cta {
+      display:block;width:100%;text-align:center;padding:0.7rem;border-radius:10px;
+      font-weight:700;font-size:0.95rem;text-decoration:none;transition:all 0.2s;
+    }
+    .cta-red { background:var(--red);color:white; }
+    .cta-red:hover { background:#9b2020; }
+    .cta-dark { background:var(--dark);color:var(--warm); }
+    .cta-dark:hover { background:var(--brown); }
+    .cta-green { background:var(--green);color:white; }
+    .cta-green:hover { background:#3a6349; }
+
+    /* Coupon card */
+    .coupon {
+      background:white;border-radius:16px;border:2px dashed var(--gold);
+      padding:1.5rem;display:flex;gap:1.2rem;align-items:center;
+      position:relative;overflow:hidden;transition:transform 0.2s;
+    }
+    .coupon:hover { transform:scale(1.02); }
+    .coupon::before { content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--gold); }
+    .coupon-code { font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--gold);letter-spacing:0.1em;background:#fef4e0;padding:0.5rem 1rem;border-radius:8px; }
+    .coupon-desc { flex:1; }
+    .coupon-title { font-weight:700;color:var(--dark);font-size:1rem; }
+    .coupon-sub { color:#9a8070;font-size:0.85rem;margin-top:0.2rem; }
+
+    /* Steps */
+    .step-card { background:white;border-radius:14px;padding:1.5rem;box-shadow:0 4px 15px rgba(44,26,14,0.07);text-align:center; }
+    .step-num { width:44px;height:44px;background:var(--dark);color:var(--warm);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:700;font-size:1.1rem;margin:0 auto 0.8rem; }
+    .step-title { font-weight:700;color:var(--dark);font-size:0.95rem; }
+    .step-desc { color:#9a8070;font-size:0.85rem;margin-top:0.3rem;line-height:1.5; }
+
+    footer { background:var(--dark);color:#c8b090; }
+    .section-title { font-family:'Playfair Display',serif;color:var(--dark); }
+    .section-line { width:60px;height:3px;background:var(--gold);border-radius:2px;margin:0.6rem auto 0; }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="index.html" class="nav-logo">🛏 Topper Shop</a>
+      <div class="hidden md:flex items-center gap-2">
+        <a href="index.html" class="nav-link">หน้าแรก</a>
+        <a href="products.html" class="nav-link">สินค้า</a>
+        <a href="promotion.html" class="nav-link active">โปรโมชั่น</a>
+        <a href="contact.html" class="nav-link">ติดต่อ</a>
+      </div>
+      <button onclick="toggleMenu()" class="md:hidden text-amber-200">
+        <svg id="icon-open" class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg id="icon-close" class="w-7 h-7 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="mobile-menu" class="flex-col gap-1 px-4 pb-3 md:hidden">
+      <a href="index.html" class="nav-link block">หน้าแรก</a>
+      <a href="products.html" class="nav-link block">สินค้า</a>
+      <a href="promotion.html" class="nav-link block">โปรโมชั่น</a>
+      <a href="contact.html" class="nav-link block">ติดต่อ</a>
+    </div>
+  </nav>
+
+  <!-- PROMO HERO -->
+  <div class="promo-hero">
+    <div class="fire-text" style="position:relative;z-index:1">🔥</div>
+    <h1 class="promo-hero-title" style="position:relative;z-index:1">โปรโมชั่นพิเศษ<br>ของทางร้าน</h1>
+    <p class="promo-hero-sub" style="position:relative;z-index:1">ข้อเสนอสุดคุ้ม ราคาพิเศษ จำกัดเวลา!</p>
+    <div class="countdown" id="countdown-timer" style="position:relative;z-index:1">
+      <div class="countdown-box"><div class="countdown-num" id="days">00</div><div class="countdown-label">วัน</div></div>
+      <div class="countdown-box"><div class="countdown-num" id="hours">00</div><div class="countdown-label">ชั่วโมง</div></div>
+      <div class="countdown-box"><div class="countdown-num" id="minutes">00</div><div class="countdown-label">นาที</div></div>
+      <div class="countdown-box"><div class="countdown-num" id="seconds">00</div><div class="countdown-label">วินาที</div></div>
+    </div>
+  </div>
+
+  <!-- PROMOS GRID -->
+  <section class="py-14 px-4">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="section-title text-3xl font-bold text-center mb-2">โปรโมชั่นที่มีอยู่</h2>
+      <div class="section-line mx-auto mb-10"></div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="promo-card">
+          <div class="promo-card-header" style="background:linear-gradient(135deg,#fde8e8,#fcc)">
+            <div class="promo-icon">🚚</div>
+            <div class="promo-title">ส่งฟรีทั่วไทย</div>
+          </div>
+          <div class="promo-body">
+            <span class="promo-tag tag-red">🔥 ยอดนิยม</span>
+            <div class="promo-desc">ซื้อสินค้าครบ 2 ชิ้นขึ้นไป รับสิทธิ์จัดส่งฟรีทุกจังหวัดทั่วประเทศไทย ไม่มีขั้นต่ำ</div>
+            <a href="contact.html" class="promo-cta cta-red">รับโปรนี้เลย</a>
+          </div>
+        </div>
+
+        <div class="promo-card" style="border-color:var(--gold)">
+          <div class="promo-card-header" style="background:linear-gradient(135deg,#fef4e0,#fde9b8)">
+            <div class="promo-icon">💰</div>
+            <div class="promo-title">ลด 20% สินค้าทุกชิ้น</div>
+          </div>
+          <div class="promo-body">
+            <span class="promo-tag tag-gold">⭐ พิเศษสุด</span>
+            <div class="promo-desc">ใช้โค้ด TOPPER20 รับส่วนลด 20% ทันที สำหรับการสั่งซื้อสินค้าทุกรุ่น ทุกขนาด</div>
+            <a href="contact.html" class="promo-cta cta-dark">ใช้โค้ดตอนนี้</a>
+          </div>
+        </div>
+
+        <div class="promo-card">
+          <div class="promo-card-header" style="background:linear-gradient(135deg,#e4f2ea,#c2e4cc)">
+            <div class="promo-icon">🎁</div>
+            <div class="promo-title">แถมหมอนฟรี</div>
+          </div>
+          <div class="promo-body">
+            <span class="promo-tag tag-green">🎉 จำกัดจำนวน</span>
+            <div class="promo-desc">ซื้อท็อปเปอร์รุ่น Premium หรือ Luxury รับหมอนฟรี 1 ใบ มูลค่า ฿290 ทันที (จำกัด 50 ชิ้น)</div>
+            <a href="contact.html" class="promo-cta cta-green">รับของแถมเลย</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COUPON CODES -->
+  <section class="py-10 px-4 bg-white">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="section-title text-3xl font-bold text-center mb-2">โค้ดส่วนลด</h2>
+      <div class="section-line mx-auto mb-10"></div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="coupon" onclick="copyCode('TOPPER20', this)">
+          <div class="coupon-code">TOPPER20</div>
+          <div class="coupon-desc">
+            <div class="coupon-title">ลด 20% ทุกออเดอร์</div>
+            <div class="coupon-sub">ไม่มีขั้นต่ำ • หมดอายุ 31 พ.ค. 2569</div>
+          </div>
+          <button style="background:var(--dark);color:var(--warm);padding:0.4rem 0.8rem;border-radius:8px;font-size:0.8rem;font-weight:700;border:none;cursor:pointer">คัดลอก</button>
+        </div>
+
+        <div class="coupon" onclick="copyCode('FREESHIP2', this)">
+          <div class="coupon-code">FREESHIP2</div>
+          <div class="coupon-desc">
+            <div class="coupon-title">ส่งฟรีเมื่อซื้อ 2 ชิ้น</div>
+            <div class="coupon-sub">ไม่มีขั้นต่ำ • ไม่มีวันหมดอายุ</div>
+          </div>
+          <button style="background:var(--dark);color:var(--warm);padding:0.4rem 0.8rem;border-radius:8px;font-size:0.8rem;font-weight:700;border:none;cursor:pointer">คัดลอก</button>
+        </div>
+
+        <div class="coupon" onclick="copyCode('NEWMEMBER', this)">
+          <div class="coupon-code">NEWMEMBER</div>
+          <div class="coupon-desc">
+            <div class="coupon-title">ส่วนลด ฿150 สำหรับลูกค้าใหม่</div>
+            <div class="coupon-sub">ใช้ได้ครั้งแรกเท่านั้น • ขั้นต่ำ ฿599</div>
+          </div>
+          <button style="background:var(--dark);color:var(--warm);padding:0.4rem 0.8rem;border-radius:8px;font-size:0.8rem;font-weight:700;border:none;cursor:pointer">คัดลอก</button>
+        </div>
+
+        <div class="coupon" onclick="copyCode('TOPPER5GIFT', this)">
+          <div class="coupon-code">TOPPER5GIFT</div>
+          <div class="coupon-desc">
+            <div class="coupon-title">ซื้อ 5 ชิ้น แถมฟรี 1 ชิ้น</div>
+            <div class="coupon-sub">ชิ้นที่ถูกที่สุดฟรี • จำกัดสต็อก</div>
+          </div>
+          <button style="background:var(--dark);color:var(--warm);padding:0.4rem 0.8rem;border-radius:8px;font-size:0.8rem;font-weight:700;border:none;cursor:pointer">คัดลอก</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW TO ORDER -->
+  <section class="py-14 px-4" style="background:var(--cream)">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="section-title text-3xl font-bold text-center mb-2">วิธีสั่งซื้อ</h2>
+      <div class="section-line mx-auto mb-10"></div>
+      <div class="grid grid-cols-1 sm:grid-cols-4 gap-6">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <div class="step-title">เลือกสินค้า</div>
+          <div class="step-desc">เลือกรุ่นและขนาดที่ต้องการจากหน้าสินค้า</div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div class="step-title">ติดต่อร้าน</div>
+          <div class="step-desc">แจ้งรายละเอียดทาง Line หรือโทรหาเรา</div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <div class="step-title">โอนชำระเงิน</div>
+          <div class="step-desc">โอนเงินค่าสินค้าตามที่ตกลง</div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <div class="step-title">รับสินค้า</div>
+          <div class="step-desc">รอรับสินค้าที่บ้านภายใน 1-3 วันทำการ</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Toast notification -->
+  <div id="toast" style="position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(80px);background:var(--dark);color:var(--warm);padding:0.8rem 1.5rem;border-radius:10px;font-weight:600;transition:transform 0.3s;z-index:999;pointer-events:none">
+    ✅ คัดลอกโค้ดสำเร็จ!
+  </div>
+
+  <footer class="py-10 px-4">
+    <div class="max-w-5xl mx-auto flex flex-col md:flex-row justify-between gap-6">
+      <div><div class="nav-logo mb-2">🛏 Topper Shop</div><p style="color:#a09070;font-size:0.9rem">ร้านขายท็อปเปอร์คุณภาพดี</p></div>
+      <div style="color:#a09070;font-size:0.9rem"><p>📱 Line: toppershop</p><p class="mt-1">📞 Tel: 088-888-8888</p></div>
+    </div>
+    <div style="border-top:1px solid #4a3020;margin-top:1.5rem;padding-top:1rem;text-align:center;color:#6a5040;font-size:0.85rem">© 2026 Topper Shop. All rights reserved.</div>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('mobile-menu').classList.toggle('open');
+      document.getElementById('icon-open').classList.toggle('hidden');
+      document.getElementById('icon-close').classList.toggle('hidden');
+    }
+
+    // Countdown - 7 days from now
+    const endDate = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
+    function updateCountdown() {
+      const diff = endDate - Date.now();
+      if (diff <= 0) return;
+      document.getElementById('days').textContent = String(Math.floor(diff / 86400000)).padStart(2,'0');
+      document.getElementById('hours').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2,'0');
+      document.getElementById('minutes').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2,'0');
+      document.getElementById('seconds').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2,'0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    function copyCode(code, el) {
+      navigator.clipboard.writeText(code).catch(() => {});
+      const toast = document.getElementById('toast');
+      toast.textContent = `✅ คัดลอกโค้ด "${code}" แล้ว!`;
+      toast.style.transform = 'translateX(-50%) translateY(0)';
+      setTimeout(() => toast.style.transform = 'translateX(-50%) translateY(80px)', 2500);
+    }
+  </script>
+</body>
+</html>
